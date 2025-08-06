@@ -1,7 +1,7 @@
 version: "3.9"
 
 services:
-  blog:
+  maps:
     image: webdevops/php-apache-dev:${DC_PHP:-7.4}
     user: "${DC_UID:-1000}:${DC_GID:-1000}"
     volumes:
@@ -25,7 +25,7 @@ services:
     networks:
       - frontend
 
-  blog-composer:
+  maps-composer:
     image: webdevops/php-apache-dev:${DC_PHP:-7.4}
     profiles: ["composer"]
     volumes:
@@ -47,7 +47,7 @@ services:
     networks:
       - frontend
 
-  blog-npm:
+  maps-npm:
     image: node:${DC_NODE:-14-bullseye}
     profiles: ["npm"]
     volumes:
@@ -70,7 +70,7 @@ services:
     networks:
       - frontend
 
-  blog-migrateall:
+  maps-migrateall:
     image: webdevops/php-apache-dev:${DC_PHP:-7.4}
     profiles: ["migrate-all"]
     volumes:
@@ -92,7 +92,7 @@ services:
     networks:
       - frontend
 
-  blog-migrate:
+  maps-migrate:
     image: webdevops/php-apache-dev:${DC_PHP:-7.4}
     profiles: ["migrate"]
     volumes:
@@ -112,7 +112,7 @@ services:
     networks:
       - frontend
 
-  blog-phpunit:
+  maps-phpunit:
     image: webdevops/php-apache-dev:${DC_PHP:-7.4}
     profiles: ["phpunit"]
     volumes:
